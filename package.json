@@ -1,14 +1,15 @@
 {
   "name": "qabrains_workflow",
   "version": "1.0.0",
-  "description": "",
+  "description": "QA brains shopping workflow project includes sorting, filtering, favourites, checkout etc",
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
     "test:cart": "npx playwright test tests/ecommerce-cart.spec.ts",
     "test:favourites": "npx playwright test tests/ecommerce-favourites.spec.ts",
     "test:sort-checkout": "npx playwright test tests/ecommerce-sort-checkout.spec.ts",
-    "test:all": "npx playwright test"
+    "test:all": "npx playwright test",
+    "test:smoke": "npx playwright test --grep \"@smoke\""
   },
   "keywords": [],
   "author": "",

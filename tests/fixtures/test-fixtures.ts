@@ -15,6 +15,7 @@ export const TEST_USER = {
 // Custom fixture types
 type EcommerceFixtures = {
   loginPage: LoginPage;
+  loggedInPage: void;
   productsPage: ProductsPage;
   cartPage: CartPage;
   checkoutInfoPage: CheckoutInfoPage;
@@ -27,6 +28,12 @@ export const test = base.extend<EcommerceFixtures>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
+
+  // Auto-login fixture — navigates to the site and logs in before each test
+  loggedInPage: [async ({ loginPage }, use) => {
+    await loginPage.loginWithNavigation(TEST_USER.email, TEST_USER.password);
+    await use();
+  }, { auto: true }],
 
   productsPage: async ({ page }, use) => {
     await use(new ProductsPage(page));

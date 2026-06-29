@@ -1,11 +1,10 @@
 import { test, expect, TEST_USER } from './fixtures/test-fixtures';
 
 test.describe('E-commerce Favourites - Add, Remove, and Persist', () => {
-  test('Add 3 favourites, remove 1, verify persistence after refresh and re-login', async ({
+  test('Add 3 favourites, remove 1, verify persistence after refresh and re-login @smoke', async ({
     page, loginPage, productsPage,
   }) => {
-    // --- Step 1: Login ---
-    await loginPage.loginWithNavigation(TEST_USER.email, TEST_USER.password);
+    // --- Step 1: Login (handled automatically by loggedInPage fixture) ---
 
     // --- Step 2: Click heart icon on 3 products to mark as favourites ---
     await productsPage.toggleFavourite(0);

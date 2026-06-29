@@ -1,11 +1,7 @@
-import { test, expect, TEST_USER } from './fixtures/test-fixtures';
+import { test, expect } from './fixtures/test-fixtures';
 
 test.describe('E-commerce Cart - Add and Remove Products', () => {
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.loginWithNavigation(TEST_USER.email, TEST_USER.password);
-  });
-
-  test('Add 3 products to cart and verify cart operations', async ({ productsPage, cartPage }) => {
+  test('Add 3 products to cart and verify cart operations @smoke', async ({ productsPage, cartPage }) => {
     // --- Step 1: Add 3 different products to cart ---
     await productsPage.addProductToCart(0);
     await productsPage.addProductToCart(1);

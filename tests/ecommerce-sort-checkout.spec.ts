@@ -1,11 +1,7 @@
-import { test, expect, TEST_USER } from './fixtures/test-fixtures';
+import { test, expect } from './fixtures/test-fixtures';
 
 test.describe('E-commerce Sorting, Filtering and Checkout', () => {
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.loginWithNavigation(TEST_USER.email, TEST_USER.password);
-  });
-
-  test('Sort products, add to cart and complete checkout', async ({
+  test('Sort products, add to cart and complete checkout @smoke', async ({
     productsPage, cartPage, checkoutInfoPage, checkoutOverviewPage, checkoutCompletePage,
   }) => {
     // --- Step 2: Sort by Low to High price and verify ---
